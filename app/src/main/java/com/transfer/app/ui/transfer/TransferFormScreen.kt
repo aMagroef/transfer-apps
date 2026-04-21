@@ -40,7 +40,7 @@ fun TransferFormContent(
     defaultExpanded: Boolean = false,
     onRefresh: () -> Unit,
     onFieldValueChange: (String, String) -> Unit,
-    onConfirm: () -> Unit
+    onConfirm: () -> Unit,
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -89,29 +89,35 @@ fun TransferFormContent(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(16.dp)
                 ) {
-                    item {
-                        FormSection(
-                            title = "Account",
-                            defaultExpanded = defaultExpanded,
-                            fields = uiState.accountFields,
-                            onFieldValueChange = onFieldValueChange
-                        )
+                    if (uiState.accountFields.isNotEmpty()) {
+                        item {
+                            FormSection(
+                                title = "Account",
+                                defaultExpanded = defaultExpanded,
+                                fields = uiState.accountFields,
+                                onFieldValueChange = onFieldValueChange
+                            )
+                        }
                     }
-                    item {
-                        FormSection(
-                            title = "Address",
-                            defaultExpanded = defaultExpanded,
-                            fields = uiState.addressFields,
-                            onFieldValueChange = onFieldValueChange
-                        )
+                    if (uiState.addressFields.isNotEmpty()) {
+                        item {
+                            FormSection(
+                                title = "Address",
+                                defaultExpanded = defaultExpanded,
+                                fields = uiState.addressFields,
+                                onFieldValueChange = onFieldValueChange
+                            )
+                        }
                     }
-                    item {
-                        FormSection(
-                            title = "Additional",
-                            defaultExpanded = defaultExpanded,
-                            fields = uiState.additionalFields,
-                            onFieldValueChange = onFieldValueChange
-                        )
+                    if (uiState.additionalFields.isNotEmpty()) {
+                        item {
+                            FormSection(
+                                title = "Additional",
+                                defaultExpanded = defaultExpanded,
+                                fields = uiState.additionalFields,
+                                onFieldValueChange = onFieldValueChange
+                            )
+                        }
                     }
                 }
             } else {
