@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Shield Background representing security -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,22C42,22 34,26 30,34V54C30,70 54,86 54,86C54,86 78,70 78,54V34C74,26 66,22 54,22Z" />
+    <!-- Transfer Arrows representing money transfer/exchange -->
+    <path
+        android:fillColor="#1A237E"
+        android:pathData="M41,44h20v-4l7,7l-7,7v-4h-20z M67,62h-20v-4l-7,7l7,7v-4h20z" />
+</vector>

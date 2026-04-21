@@ -1,0 +1,114 @@
+{
+  "data": {
+    "title": "Transfer Luar Negri",
+    "account": [
+      {
+        "key": "recipientType",
+        "name": "Tipe Penerima",
+        "type": "select",
+        "requiredField": true,
+        "example": "",
+        "items": [
+          {
+            "key": "private",
+            "name": "Private/Personal"
+          }
+        ]
+      },
+      {
+        "key": "accountName",
+        "name": "Nama Lengkap Pemilik Akun",
+        "type": "text",
+        "requiredField": true,
+        "example": "John Doe",
+        "minLength": 5,
+        "maxLength": 140,
+        "regexValidation": "^[a-zA-Z ]+$"
+      },
+      {
+        "key": "bankCode",
+        "name": "Nama Bank",
+        "type": "select",
+        "requiredField": true,
+        "example": "Please choose recipient's bank",
+        "items": [
+          {
+            "key": "BUSAN_BANK_001",
+            "name": "Busan Bank"
+          },
+          {
+            "key": "CITYBANK_KOREA_002",
+            "name": "Citibank Korea"
+          },
+          {
+            "key": "HSBC_045",
+            "name": "HSBC"
+          }
+        ]
+      },
+      {
+        "key": "accountNumber",
+        "name": "Nomor Rekening",
+        "type": "text",
+        "requiredField": true,
+        "example": "1254693521232",
+        "minLength": 10,
+        "maxLength": 16,
+        "regexValidation": "^[0-9]+$"
+      }
+    ],
+    "address": [
+      {
+        "key": "address-name",
+        "name": "Alamat Lengkap",
+        "type": "text",
+        "requiredField": true,
+        "example": "",
+        "minLength": 3,
+        "maxLength": 255,
+        "regexValidation": "^[a-zA-Z0-9 ]+$"
+      },
+      {
+        "key": "address-country",
+        "name": "Negara",
+        "type": "select",
+        "requiredField": true,
+        "example": "Choose a country",
+        "items": [
+          {
+            "key": "AR",
+            "name": "Argentina"
+          },
+          {
+            "key": "BR",
+            "name": "Brazil"
+          },
+          {
+            "key": "ID",
+            "name": "Indonesia"
+          }
+        ]
+      }
+    ],
+    "additional": [
+      {
+        "key": "email",
+        "name": "Email",
+        "type": "text",
+        "requiredField": true,
+        "example": "example@example.ex",
+        "maxLength": 255,
+        "regexValidation": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+      },
+      {
+        "key": "notes",
+        "name": "Catatan",
+        "type": "text",
+        "requiredField": false,
+        "example": "note",
+        "maxLength": 255,
+        "regexValidation": "^[a-zA-Z0-9 ]+$"
+      }
+    ]
+  }
+}
