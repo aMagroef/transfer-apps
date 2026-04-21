@@ -4,9 +4,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.transfer.app.ui.theme.TransferAppTheme
 
 @Composable
 fun ConfirmationCard(content: @Composable () -> Unit) {
@@ -49,6 +50,37 @@ fun SummarySection(
                     text = value,
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ConfirmationCardPreview() {
+    TransferAppTheme {
+        Surface(modifier = Modifier.padding(16.dp)) {
+            ConfirmationCard {
+                Text("Sample Content inside Card")
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SummarySectionPreview() {
+    TransferAppTheme {
+        Surface(modifier = Modifier.padding(16.dp)) {
+            ConfirmationCard {
+                SummarySection(
+                    title = "Detail Penerima",
+                    items = listOf(
+                        "Nama Akun" to "John Doe",
+                        "Nomor Rekening" to "1234567890",
+                        "Bank" to "Busan Bank"
+                    )
                 )
             }
         }

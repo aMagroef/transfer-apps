@@ -8,14 +8,27 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.transfer.app.ui.navigation.TransferConfirmationRoute
 import com.transfer.app.ui.components.ConfirmationCard
 import com.transfer.app.ui.components.SummarySection
+import com.transfer.app.ui.theme.TransferAppTheme
+
+@Composable
+fun TransferConfirmationScreen(
+    data: TransferConfirmationRoute,
+    onBack: () -> Unit
+) {
+    TransferConfirmationContent(
+        data = data,
+        onBack = onBack
+    )
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TransferConfirmationScreen(
+fun TransferConfirmationContent(
     data: TransferConfirmationRoute,
     onBack: () -> Unit
 ) {
@@ -91,5 +104,25 @@ fun TransferConfirmationScreen(
                 Spacer(modifier = Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
             }
         }
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun TransferConfirmationScreenPreview() {
+    TransferAppTheme {
+        TransferConfirmationContent(
+            data = TransferConfirmationRoute(
+                recipientType = "Private/Personal",
+                accountName = "John Doe",
+                bankName = "Busan Bank",
+                accountNumber = "001122334455",
+                address = "Jalan Thamrin",
+                country = "Indonesia",
+                email = "johndoe@gmail.com",
+                notes = "Bayar Hutang"
+            ),
+            onBack = {}
+        )
     }
 }

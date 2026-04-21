@@ -88,14 +88,14 @@ class TransferFormViewModel @Inject constructor(
             return "${field.name} is required"
         }
         if (value.isNotBlank()) {
+            field.regexValidation?.let {
+                if (!Regex(it).matches(value)) return "Invalid ${field.name} format"
+            }
             field.minLength?.let {
                 if (value.length < it) return "${field.name} must be at least $it characters"
             }
             field.maxLength?.let {
                 if (value.length > it) return "${field.name} must be at most $it characters"
-            }
-            field.regexValidation?.let {
-                if (!Regex(it).matches(value)) return "Invalid ${field.name} format"
             }
         }
         return null
